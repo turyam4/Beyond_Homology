@@ -71,15 +71,6 @@ cd experiments/orientability
 bash orientability.sh
 ```
 
-Default behavior is intentionally small:
-
-```text
-family=cylinder_vs_mobius
-model_name=gin
-seeds=0
-num_gpus=1
-```
-
 Examples:
 
 ```bash
