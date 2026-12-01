@@ -27,59 +27,6 @@ class PuncturedOrientabilityDataset(InMemoryDataset):
     two ways as the pipeline's narrative claimed. Now they provably are: same
     builder, only the `punctured` flag differs.
 
-    Why puncturing helps, verified by direct computation (not assumed):
-      1. Boundary-loop count is locked at 1 for both (removing one face
-         creates exactly one 4-edge boundary loop on either grid), closing
-         the boundary-counting shortcut described in oreint.md.
-      2. Puncturing ALSO removes H2 for both classes (a punctured surface
-         deformation retracts onto its 1-skeleton, a wedge of circles), and
-         because chi is matched (-1 for both), this forces the RATIONAL
-         Betti numbers to match too: (1,2,0) for both, verified below. This
-         closes a leak the closed (unpunctured) pair does NOT close -- see
-         klein_torus_dataset.py's docstring: the closed pair's ordinary
-         Betti numbers already differ (Torus (1,2,1) vs Klein (1,1,0)), so
-         a trivial Betti-counting baseline solves it. The punctured pair
-         does not have this problem.
-      3. Degree profile is identical for both (puncturing removes a face,
-         not any edges, so it never touches vertex degree).
-
-    Remaining, NOT fully closed issue: the underlying grid periodicity
-    (vertical-only walk of length h vs up to 2h) still exists exactly as in
-    the closed case, since the puncture is local and doesn't change the
-    global wrap structure. As with the closed dataset, plain untyped 1-WL
-    provably cannot exploit this (verified: color refinement stalls at a
-    single class for both). Report num_layers used in any SMCN experiment
-    relative to h, and prefer keeping num_layers well under h so a positive
-    result can't be attributed to counting vertical cycles via ranked/typed
-    adjacency.
-
-    min_dim defaults to 5, matching the original file's stated reason: keep
-    the puncture (at the grid center) and the twist seam (at row h-1)
-    separated by plain degree-4 nodes so local message passing can't
-    cross-reference the two motifs before oversquashing.
-
-    FINAL-PASS ADDENDUM (oreint.md leaves two things as literal open "?"
-    marks -- answered here with actual numbers, not left hanging):
-    - "For both the Punctured Torus and Punctured Klein Bottle, SCL will
-      compute ?" -> compute_boundary_loops gives exactly [4] for BOTH
-      classes, at every (h,p) tested (5x5, 6x6, 7x8). Confirmed match.
-    - "the hole and the twist never touch ?" -> confirmed True (node-
-      disjoint) at h=p=5 via puncture_and_twist_are_separated; confirmed
-      False (they DO touch) at h=p=3 and h=p=4, exactly as the markdown
-      warns -- so min_dim=5 is not a conservative guess, it's the measured
-      threshold.
-    - Also confirmed the markdown's claim about WHY Cylinder/Mobius can't
-      substitute for this test: puncturing a Cylinder gives 3 boundary
-      loops ([4,6,6] at h=p=6), puncturing a Mobius gives 2 ([4,12]) --
-      counts don't match, so that substitution really would leave the
-      boundary-counting shortcut open. Confirmed, not just repeated.
-
-    girth_matched (NEW): same mechanism as ClosedOrientabilityDataset --
-    builds the punctured Torus with vertical_shift=p//2 (p even required)
-    so its vertical-only cycle length matches the punctured Klein's 2h
-    instead of h. Puncturing doesn't touch the vertical wrap structure, so
-    this closes the SAME girth leak here as in the closed case -- verified,
-    not assumed.
     """
 
     def __init__(

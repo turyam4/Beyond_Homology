@@ -302,3 +302,4 @@ Important behavior:
 
 This matters for fair BREC comparison: reducing the mini-batch size should not
 increase the number of optimizer steps per epoch.
+
